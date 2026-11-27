@@ -171,5 +171,7 @@ $('#app').innerHTML='<p class="sub">Loading…</p>';
 (async()=>{
   try{const m=await api('GET','/api/me');staff=!!m.role;isAdmin=m.role==='admin'}catch(e){}
   if(staff){try{await loadUsers()}catch(e){}}
-  go(staff?'register':'verify');
+  const qid=new URLSearchParams(location.search).get('id');
+  if(qid&&/^JW26\.\d{3,}$/i.test(qid.trim()))go('verify',qid.trim().toUpperCase());
+  else go(staff?'register':'verify');
 })();
